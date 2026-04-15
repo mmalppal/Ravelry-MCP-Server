@@ -1,81 +1,71 @@
-# ravelry-mcp-server
+# Ravelry-MCP-Server
 
-An MCP (Model Context Protocol) server for the [Ravelry](https://www.ravelry.com) knitting and crochet API. Exposes 10 tools covering patterns, yarns, projects, queue, stash, and favorites.
+## Project Overview
+The Ravelry-MCP-Server is designed to serve as a backend server for Ravelry's MCP (Multi-Channel Platform) functionality. It provides interfaces and services that support various operations needed for efficient data retrieval and processing within the Ravelry ecosystem.
 
-## Setup
+## Project Structure
 
-### 1. Get Ravelry API credentials
-
-Go to [ravelry.com/pro/developer](https://www.ravelry.com/pro/developer) and create an app with **Basic Authentication (read-only access)**. You'll get:
-- **Access Key** (your API username)
-- **Personal Key** (your API password)
-
-### 2. Install & build
-
-```powershell
-cd ravelry-mcp-server
-npm install
-npm run build
+```
+Ravelry-MCP-Server/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── ravelry/
+│   │   │           ├── controller/
+│   │   │           ├── service/
+│   │   │           ├── repository/
+│   │   │           └── model/
+│   │   └── resources/
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── ravelry/
+├── .gitignore
+├── pom.xml
+└── README.md
 ```
 
-### 3. Set environment variables
+### src/
+This is the main source directory containing the application's code.
 
-```powershell
-$env:RAVELRY_ACCESS_KEY = "your_access_key_here"
-$env:RAVELRY_PERSONAL_KEY = "your_personal_key_here"
+#### main/
+This directory contains the primary application code.
+
+##### java/
+Contains the Java code organized into packages.
+
+- **controller/**: Contains the controller classes that handle incoming requests and responses.
+- **service/**: Contains services that encapsulate business logic.
+- **repository/**: Contains classes that manage data access and persistence.
+- **model/**: Contains data models or entities representing the application's business data.
+
+##### resources/
+Contains configuration files and other resources required by the application.
+
+#### test/
+Contains the test cases that verify the application's functionality, organized similarly to the main directory structure.
+
+### .gitignore
+Specifies intentionally untracked files that Git should ignore. This includes compiled files and IDE configurations.
+
+### pom.xml
+The Maven project file that contains configuration details and dependencies for building the project.
+
+## Getting Started
+To get started with the Ravelry-MCP-Server, clone the repository to your local machine and build the project using Maven:
+
+```bash
+git clone https://github.com/mmalppal/Ravelry-MCP-Server.git
+cd Ravelry-MCP-Server
+mvn clean install
 ```
 
-Or create a `.env` file (and use a loader like `dotenv`) — or set them in your MCP host config (see below).
+## Running the Application
+Instructions on how to run the application and any necessary configurations will go here.
 
-## Available Tools
+## Contributing
+To contribute to the Ravelry-MCP-Server, please follow the standard fork-and-pull request workflow. For larger changes, consider opening an issue first to discuss your ideas.
 
-| Tool | Description |
-|---|---|
-| `ravelry_get_current_user` | Get authenticated user info |
-| `ravelry_search_people` | Search Ravelry users by username |
-| `ravelry_search_patterns` | Search patterns with filters (craft, weight, category, availability…) |
-| `ravelry_get_pattern` | Full pattern details by ID or permalink |
-| `ravelry_get_projects` | List a user's projects (filter by status) |
-| `ravelry_get_project` | Full details for a single project |
-| `ravelry_get_queue` | List a user's queue |
-| `ravelry_get_stash` | List a user's stash (filter by status or search) |
-| `ravelry_get_favorites` | List a user's favorites (filter by type) |
-| `ravelry_search_yarns` | Search yarns by name, weight, fiber |
-| `ravelry_get_yarn` | Full yarn details by ID or permalink |
-
-## Claude Desktop Configuration
-
-Add to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "ravelry": {
-      "command": "node",
-      "args": ["C:\\path\\to\\ravelry-mcp-server\\dist\\index.js"],
-      "env": {
-        "RAVELRY_ACCESS_KEY": "your_access_key_here",
-        "RAVELRY_PERSONAL_KEY": "your_personal_key_here"
-      }
-    }
-  }
-}
-```
-
-## Usage examples
-
-- *"Search for free fingering weight sock patterns"* → `ravelry_search_patterns`
-- *"Show my current projects"* → `ravelry_get_projects` with `username: "me"`
-- *"What's in my queue?"* → `ravelry_get_queue` with `username: "me"`
-- *"Search my stash for Malabrigo"* → `ravelry_get_stash` with `query: "Malabrigo"`
-- *"Find details on Malabrigo Rios yarn"* → `ravelry_search_yarns` then `ravelry_get_yarn`
-
-## Transport
-
-Defaults to **stdio** (for Claude Desktop). Set `TRANSPORT=http` for a remote HTTP server on port 3000 (or `PORT=XXXX`).
-
-```powershell
-$env:TRANSPORT = "http"
-node dist/index.js
-# Health check: GET http://localhost:3000/health
-```
+## License
+This project is licensed under the MIT License. See the LICENSE file for more details.

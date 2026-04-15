@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --test test/create-stash.test.mjs)",
+      "Bash(npx tsc:*)",
+      "Bash(node -e \"require\\('form-data'\\)\")",
+      "Bash(npm run:*)"
+    ]
+  }
+}
