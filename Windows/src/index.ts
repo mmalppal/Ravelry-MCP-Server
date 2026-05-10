@@ -8,6 +8,9 @@ import { registerUserTools } from "./tools/user.js";
 import { registerPatternTools } from "./tools/patterns.js";
 import { registerNotebookTools } from "./tools/notebook.js";
 import { registerYarnTools } from "./tools/yarns.js";
+import { registerReferenceTools } from "./tools/reference.js";
+import { registerSocialTools } from "./tools/social.js";
+import { registerStoreTools } from "./tools/store.js";
 
 function getEnvOrThrow(key: string): string {
   const val = process.env[key];
@@ -25,6 +28,9 @@ function createServer(): McpServer {
   registerPatternTools(server, client);
   registerNotebookTools(server, client);
   registerYarnTools(server, client);
+  registerReferenceTools(server, client);
+  registerSocialTools(server, client);
+  registerStoreTools(server, client);
   return server;
 }
 
